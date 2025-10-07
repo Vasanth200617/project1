@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Access Account</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #3cb5a6;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-container {
+      background: #3cb5a6;
+      color: #fff;
+      width: 320px;
+      padding: 40px 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+
+    p.subtitle {
+      font-size: 14px;
+      color: #d9f9f5;
+      margin-bottom: 25px;
+    }
+
+    .social-login {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 15px;
+    }
+
+    .social-login button {
+      background: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+
+    .social-login button:hover {
+      transform: scale(1.05);
+    }
+
+    .divider {
+      color: #e8f9f5;
+      font-size: 13px;
+      margin: 10px 0 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #a1e3d8;
+      color: #000;
+    }
+
+    input::placeholder {
+      color: #25695f;
+    }
+
+    button.signin {
+      background: #145c52;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button.signin:hover {
+      background: #0f4e45;
+    }
+
+    .register {
+      margin-top: 15px;
+      font-size: 13px;
+    }
+
+    .register a {
+      color: #002f27;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .register a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <h2>Login</h2>
+    <p class="subtitle">Access account</p>
+
+    <div class="social-login">
+      <button title="Login with Facebook">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" width="20" alt="Facebook" />
+      </button>
+      <button title="Login with Google">
+        <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png" width="20" alt="Google" />
+      </button>
+    </div>
+
+    <div class="divider">or login with email</div>
+
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="logistic@gmail.com" required />
+      <input type="password" id="password" placeholder="logistic@123" required />
+      <button class="signin" type="submit">Sign in</button>
+    </form>
+
+    <div class="register">
+      Don’t have an account? <a href="register.html">register</a>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("loginForm");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (email && password) {
+        alert("Login successful!");
+        window.location.href = "track.html"; // Redirect to shipment page
+      } else {
+        alert("Please enter both email and password.");
+      }
+    });
+  </script>
+
+</body>
+</html>
